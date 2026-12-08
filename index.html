@@ -1,0 +1,48 @@
+ <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人大学技术实验室</title>
+<style>
+body {
+  background: #f5f3ee;
+  color: #222;
+  font-family: sans-serif;
+  padding: 24px;
+  text-align: center;
+}
+input, button {
+  padding: 12px;
+  font-size: 18px;
+  margin: 10px;
+  border-radius: 8px;
+}
+input { width: 80%; }
+button {
+  background: #222;
+  color: white;
+  border: none;
+}
+</style>
+</head>
+<body>
+<h1>个人大学</h1>
+<p>iPhone SE2 云端技术实验室</p>
+<hr>
+<h2>拍摄费用计算器</h2>
+<p>每日费用：100元</p>
+<input id="days" type="number" placeholder="请输入拍摄天数">
+<button onclick="calculate()">计算费用</button>
+<h2 id="result"></h2>
+<script>
+function calculate() {
+  const days = Number(document.getElementById("days").value);
+  document.getElementById("result").textContent =
+    Number.isInteger(days) && days > 0
+    ? "总费用：" + days * 100 + "元"
+    : "请输入有效的正整数天数";
+}
+</script>
+</body>
+</html>
